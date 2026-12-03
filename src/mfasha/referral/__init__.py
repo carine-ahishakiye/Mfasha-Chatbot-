@@ -5,11 +5,11 @@ from mfasha.referral.policy import (
     ReferralContext,
     ReferralPolicy,
     ReferralRule,
-    ReviewedRule,
+    ReviewFlagRule,
 )
 from mfasha.referral.tuning import TuningResult, tune_thresholds
 
 __all__ = [
     "AgreementRule", "AmbiguityRule", "LowScoreRule", "ReferralContext", "ReferralPolicy",
-    "ReferralRule", "ReviewedRule", "TuningResult", "tune_thresholds",
+    "ReferralRule", "ReviewFlagRule", "TuningResult", "tune_thresholds",
 ]

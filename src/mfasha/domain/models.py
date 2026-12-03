@@ -25,7 +25,7 @@ class ReferralReason(str, Enum):
 
 @dataclass(frozen=True)
 class Passage:
-    """One entry of the verified knowledge base."""
+    """One entry of the knowledge base."""
 
     pid: str
     text: str

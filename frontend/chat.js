@@ -173,8 +173,8 @@
       var reviewed = answer.review_status === 'reviewed';
       rv.className = 'review-label ' + (reviewed ? 'ok' : 'pending');
       rv.textContent = reviewed
-        ? 'Cyasuzumwe n’umukozi w’ubuhinzi'
-        : 'Ntikirasuzumwa n’umukozi w’ubuhinzi. Ntukishingikirize kuri cyo wenyine.';
+        ? 'Cyashyizweho ikimenyetso cy’isuzuma'
+        : 'Nticyashyizweho ikimenyetso cy’isuzuma. Ntukishingikirize kuri cyo wenyine.';
       turn.body.appendChild(rv);
     }
 

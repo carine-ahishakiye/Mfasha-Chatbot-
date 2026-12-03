@@ -19,7 +19,7 @@ def _flag(name: str, default: bool) -> bool:
 class Settings:
     # data
     knowledge_path: Path = ROOT / "data" / "sample" / "passages.jsonl"
-    reviewed_path: Path | None = ROOT / "data" / "sample" / "officer_reviewed_passages.csv"
+    reviewed_path: Path | None = ROOT / "data" / "sample" / "review_flagged_passages.csv"
     labels_path: Path | None = None
     models_dir: Path = ROOT / "models"
     database_url: str = f"sqlite:///{ROOT / 'mfasha.db'}"

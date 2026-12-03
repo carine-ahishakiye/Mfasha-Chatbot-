@@ -2,10 +2,10 @@
 
 <h1>MFASHA</h1>
 
-<h3>A verified Kinyarwanda farming assistant, for text and voice</h3>
+<h3>A Kinyarwanda farming assistant, for text and voice</h3>
 
 <p>
-Farmers ask in their own language. MFASHA answers only from officer-reviewed knowledge,<br>
+Farmers ask in their own language. MFASHA answers only from passages that carry a project review flag,<br>
 and hands the question to a human agricultural officer whenever it is not sure.
 </p>
 
@@ -53,7 +53,7 @@ voice ─▶ speech-to-text ─▶ preprocessing ─▶ classification ─▶ re
 | | |
 |---|---|
 |  **Text and voice** | Type or speak. Speech is transcribed with MMS (`facebook/mms-1b-all`, Kinyarwanda adapter). |
-|  **Verified answers only** | A passage is served only if an officer has signed it off. |
+|  **Review-flagged answers only** | A passage is served only if it carries the project review flag (set by one reviewer; not a specialist review). |
 | **Safe by design** | A chain of referral rules sends uncertain, ambiguous or off-topic questions to a human. All 40 out-of-scope test questions were referred. |
 |  **Fine-tuned retrieval** | A Kinyarwanda-tuned e5 model reaches R@1 of 0.87 to 0.89 on held-out questions ([results](#results)). |
 | **Officer dashboard** | Officers sign in with a phone number and PIN, review logged answers, and mark them correct or incorrect. |
@@ -145,7 +145,7 @@ pip install -e .
 
 ### 2. Provide the knowledge base
 
-The app needs a passages file (`passages.jsonl`, one JSON object per line with `pid` and `text`) and, optionally, a CSV of officer-reviewed passage ids (column `pid`). By default it reads the bundled sample in `data/sample/`, so you can run it immediately.
+The app needs a passages file (`passages.jsonl`, one JSON object per line with `pid` and `text`) and, optionally, a CSV of review-flagged passage ids (column `pid`). By default it reads the bundled sample in `data/sample/`, so you can run it immediately.
 
 > **Review gate.** Passages are served only if their id appears in the reviewed-passages CSV. With no reviewed file and `MFASHA_SERVE_UNREVIEWED=false`, every question is referred with reason `passage_not_reviewed`. This is intentional.
 
@@ -155,7 +155,7 @@ To use the full knowledge base, choose one option:
 # Option A: build from the public dataset (needs internet)
 pip install huggingface_hub pandas openpyxl
 python scripts/prepare_data.py --out data/processed        # downloads C4IR-RW/kinya-ag-retrieval
-python make_review.py                                      # writes data/processed/officer_reviewed_passages.csv
+python make_review.py                                      # writes data/processed/review_flagged_passages.csv
 
 # Option B: import artifacts produced by the notebook
 python scripts/import_notebook_artifacts.py --drive "/path/to/Mfasha chatbot"
@@ -165,7 +165,7 @@ Then point the app at the files:
 
 ```bash
 MFASHA_KNOWLEDGE_PATH=data/processed/passages.jsonl
-MFASHA_REVIEWED_PATH=data/processed/officer_reviewed_passages.csv
+MFASHA_REVIEWED_PATH=data/processed/review_flagged_passages.csv
 MFASHA_LABELS_PATH=data/processed/category_labels_officer.csv     # optional
 ```
 
@@ -221,7 +221,7 @@ All settings are environment variables, defined in `src/mfasha/config.py` (templ
 | `MFASHA_RETRIEVER` | `hybrid` | `bm25`, `tfidf`, `hybrid` or `embedding` |
 | `MFASHA_EMBEDDING_MODEL` | `intfloat/multilingual-e5-large` | Used when no local `models/kinya-e5-large/best` exists |
 | `MFASHA_KNOWLEDGE_PATH` | `data/sample/passages.jsonl` | Knowledge base file |
-| `MFASHA_REVIEWED_PATH` | `data/sample/officer_reviewed_passages.csv` | Ids of officer-approved passages |
+| `MFASHA_REVIEWED_PATH` | `data/sample/review_flagged_passages.csv` | Ids of review-flagged passages |
 | `MFASHA_LABELS_PATH` | none | Officer-corrected categories (`pid`, `category`) |
 | `MFASHA_MODELS_DIR` | `models/` | Folder with fine-tuned models |
 | `MFASHA_REFERRAL_THRESHOLD` / `MFASHA_REFERRAL_MARGIN` | `0.20` / `0.02` | Referral rule parameters (overridden by `models/referral_threshold.json` if present) |
@@ -340,7 +340,7 @@ npx vercel --prod
 | `MFASHA_EMBEDDING_MODEL` | variable | `carine01/kinya-e5-large` |
 | `MFASHA_RETRIEVER` | variable | `embedding` |
 | `MFASHA_KNOWLEDGE_PATH` | variable | `data/sample/passages.jsonl` |
-| `MFASHA_REVIEWED_PATH` | variable | `data/sample/officer_reviewed_passages.csv` |
+| `MFASHA_REVIEWED_PATH` | variable | `data/sample/review_flagged_passages.csv` |
 | `MFASHA_SERVE_UNREVIEWED` | variable | `false` |
 
 </details>
@@ -395,7 +395,7 @@ After an upload, run `git pull --rebase` before the next push.
 ├── results/              evaluation outputs, plots, benchmarks, test logs, review sheets
 ├── docs/                 screenshots, API schema and the technical report (PDF)
 ├── hf_app.py             Hugging Face Space entry point
-├── make_review.py        builds officer_reviewed_passages.csv from the review spreadsheet
+├── make_review.py        builds review_flagged_passages.csv from the review spreadsheet
 ├── Dockerfile, docker-compose.yml, Makefile
 ├── pyproject.toml, requirements*.txt
 └── .env.example

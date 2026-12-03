@@ -35,14 +35,14 @@ def main() -> None:
     processed, models = ROOT / "data" / "processed", ROOT / "models"
     copy(drive / "data" / "clean" / "passages.jsonl", processed / "passages.jsonl", "passages")
     copy(newest(drive, "category_labels_officer*.csv"), processed / "category_labels_officer.csv", "officer labels")
-    copy(newest(drive, "officer_reviewed_passages*.csv"), processed / "officer_reviewed_passages.csv", "reviewed passages")
+    copy(newest(drive, "review_flagged_passages*.csv"), processed / "review_flagged_passages.csv", "reviewed passages")
     copy(drive / "results" / "referral_threshold.json", models / "referral_threshold.json", "referral threshold")
     copy(next((p for p in (drive / "models" / "classifier_svm.joblib", drive / "models" / "classifier_lr.joblib") if p.exists()), None),
          models / "classifier.joblib", "classifier")
     copy(drive / "models" / "kinya-e5-large" / "best", models / "kinya-e5-large" / "best", "fine-tuned e5 retriever")
     copy(drive / "models" / "mms-kin-adapter", models / "mms-kin-adapter", "speech-to-text adapter")
     print("\nNow set in .env:\n  MFASHA_KNOWLEDGE_PATH=data/processed/passages.jsonl\n"
-          "  MFASHA_REVIEWED_PATH=data/processed/officer_reviewed_passages.csv\n"
+          "  MFASHA_REVIEWED_PATH=data/processed/review_flagged_passages.csv\n"
           "  MFASHA_LABELS_PATH=data/processed/category_labels_officer.csv\n"
           "  MFASHA_RETRIEVER=embedding   (after: pip install -r requirements-ml.txt)")
 

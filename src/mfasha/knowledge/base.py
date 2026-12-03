@@ -1,4 +1,4 @@
-"""The verified knowledge base: passages, their categories and their review status."""
+"""The knowledge base: passages, their categories and their review status."""
 from __future__ import annotations
 
 import csv
@@ -39,7 +39,7 @@ class KnowledgeBase:
 
 class KnowledgeBaseLoader:
     """Builds a KnowledgeBase from the files the notebook writes (`passages.jsonl`, the officer's
-    `category_labels_officer.csv` and `officer_reviewed_passages.csv`)."""
+    `category_labels_officer.csv` and `review_flagged_passages.csv`)."""
 
     def __init__(self, labeler: KeywordCategoryLabeler | None = None, source: str = ""):
         self._labeler = labeler or KeywordCategoryLabeler()

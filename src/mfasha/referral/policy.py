@@ -50,7 +50,7 @@ class AgreementRule(ReferralRule):
                 if ctx.predicted_category != ctx.top.passage.category else None)
 
 
-class ReviewedRule(ReferralRule):
+class ReviewFlagRule(ReferralRule):
     """Only passages carrying the review flag may be shown (flag set by one reviewer; not a specialist review)."""
 
     def __init__(self, serve_unreviewed: bool = False):
@@ -79,5 +79,5 @@ class ReferralPolicy:
         rules: list[ReferralRule] = [LowScoreRule(threshold), AmbiguityRule(margin)]
         if use_agreement:
             rules.append(AgreementRule())
-        rules.append(ReviewedRule(serve_unreviewed))
+        rules.append(ReviewFlagRule(serve_unreviewed))
         return cls(rules)
